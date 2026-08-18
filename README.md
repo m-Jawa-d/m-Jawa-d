@@ -1,68 +1,43 @@
-# Hi, I'm Jawad
+# Hi, I'm Jawad 👋
 
-Welcome to my GitHub profile.
+Web3 Full-Stack Engineer building decentralized applications on React/Node, with an AI-augmented workflow that lets me move across stacks fast when a project calls for it.
 
 ---
 
 ## About Me
 
-I'm **Muhammad Jawad**, a passionate **MERN Stack** and **Web 3.0 Developer** with over 3 years of experience building dynamic, user-friendly, and decentralized web applications.
+I'm **Jawad**, a **Web3 Full-Stack Engineer** specializing in production dApp frontends — turning smart contracts and protocol logic into interfaces people can actually use. My work spans AI platforms, decentralized data protocols, and on-chain prediction markets.
 
-I specialize in **React.js** for crafting efficient front-end interfaces and have strong expertise in **blockchain integration**, connecting modern web applications to decentralized networks.
+I also run an **AI-augmented development workflow**, using coding agents (Claude Code, Cursor) for cross-repo architecture work, debugging, and rapid iteration — letting me operate across stacks and move at a pace closer to a small team than a solo developer.
 
 ---
 
-## What I Do
+## Selected Work
 
-- **Frontend & Full-Stack Development:** Building responsive and scalable applications using the **MERN stack** (MongoDB, Express.js, React.js, Node.js).  
-- **Web3 Integration:** Connecting decentralized smart contracts with interactive frontends using **Ethers.js**, **Web3.js**, and **Wagmi**.  
-- **Collaboration:** Open to working on innovative **React.js**, **Next.js**, and **Web 3.0** projects.  
-- **Continuous Learning:** Exploring new technologies to stay ahead in the modern web ecosystem.  
+- **[JONI](https://joni.ai/)** — Frontend for a personal AI platform that coordinates a team of AI agents and skills, with built-in email, multi-chain wallet, and calling channels.
+- **[tomi](https://tomi.com/)** — Chat and wallet interface for conversational, decentralized payments — part of a broader open-internet ecosystem.
+- **[DOP (Data Ownership Protocol)](https://dop.org/)** — Frontend for a privacy protocol enabling private, verifiable on-chain payments and business records.
+- **[Rain Trade](https://www.rain.trade/)** — Frontend for a permissionless prediction market on Arbitrum, covering live market data, trading flows, and wallet integration.
 
 ---
 
 ## Skills & Technologies
 
-### Languages
-- JavaScript  
-- TypeScript  
-- C++
-
-### Frontend
-- React.js  
-- Next.js  
-- Redux  
-- Bootstrap  
-- Material UI  
-
-### Backend
-- Node.js  
-- Express.js  
-- RESTful APIs  
-- JWT Authentication  
-
-### Web3
-- Ethers.js  
-- Web3.js  
-- Wagmi  
-- RainbowKit  
-- Smart Contract Interaction  
-
-### Databases & Tools
-- MongoDB  
-- Git  
-- Figma  
-- React Testing Library  
+**Frontend:** React.js · Next.js · Redux · Material UI
+**Backend:** Node.js · Express.js · MongoDB · REST APIs · JWT
+**Web3:** Ethers.js · Web3.js · Wagmi · RainbowKit · Smart Contract Integration
+**AI-Augmented Tooling:** Claude Code · Cursor · Agentic multi-repo workflows
+**Languages:** JavaScript · TypeScript · C++
 
 ---
 
 ## Get in Touch
 
-- **Email:** [chudhryjawad@gmail.com](mailto:chudhryjawad@gmail.com)  
-- **LinkedIn:** [Muhammad Jawad](https://www.linkedin.com/in/muhammad-jawad-6aa7b21a1/)  
+- **Email:** [chudhryjawad@gmail.com](mailto:chudhryjawad@gmail.com)
+- **LinkedIn:** [Muhammad Jawad](https://www.linkedin.com/in/muhammad-jawad-6aa7b21a1/)
 - **Peerlist:** [jawad](https://peerlist.io/jawad)
 
-Feel free to reach out for collaborations, discussions, or any Web3/MERN stack opportunities.
+Open to Web3 / MERN stack collaborations and freelance work.
 
 ---
 
