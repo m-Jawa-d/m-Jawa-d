@@ -38,7 +38,3 @@ I also run an **AI-augmented development workflow**, using coding agents (Claude
 - **Peerlist:** [jawad](https://peerlist.io/jawad)
 
 Open to Web3 / MERN stack collaborations and freelance work.
-
----
-
-<img src="https://komarev.com/ghpvc/?username=m-Jawa-d&style=for-the-badge&color=blue" alt="Profile Views"/>
