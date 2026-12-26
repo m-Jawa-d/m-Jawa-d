@@ -11,10 +11,10 @@ mkdirSync(new URL('', OUT), { recursive: true })
 const BLOCKS = [
   { title: 'Jawad', text: 'Web3 full-stack engineer. I build the UI, wire it to the smart contracts, and write the MERN backend when it needs one.' },
   { title: 'JONI', link: 'https://joni.ai/', tags: ['UI', 'Integration', 'MERN backend'], text: 'A personal AI platform that runs a team of agents. I built the UI, wired in email, calling and a multi-chain wallet, and worked on the MERN backend.' },
-  { title: 'tomi', link: 'https://tomi.com/', tags: ['UI', 'Integration'], text: 'Crypto payments inside a chat. I built the chat and wallet interface and integrated the wallet and payment flows behind it.' },
-  { title: 'DOP', link: 'https://dop.org/', tags: ['UI', 'Integration'], text: 'Data Ownership Protocol: private, verifiable on-chain payments. I built the UI and integrated the protocol into it.' },
   { title: 'Rain Trade', link: 'https://www.rain.trade/', tags: ['UI', 'Integration', 'MERN backend'], text: 'A permissionless prediction market on Arbitrum. I built the UI, live market data, trading flows and wallet integration, plus MERN backend work.' },
   { title: 'Gems', link: 'https://gems.vip/', tags: ['UI', 'Integration', 'MERN backend'], text: 'A crypto launchpad for early-stage token sales. I built the UI, connected wallets, contracts and staking, and worked on the MERN backend.' },
+  { title: 'tomi', link: 'https://tomi.com/', tags: ['UI', 'Integration'], text: 'Payments inside a chat. I built the chat and wallet UI and integrated payments.' },
+  { title: 'DOP', link: 'https://dop.org/', tags: ['UI', 'Integration'], text: 'Private, verifiable on-chain payments. I built the UI and integrated the protocol into it.' },
   { title: 'One dev, small-team pace', text: 'I run coding agents (Claude Code, Cursor) for cross-repo architecture, debugging and rapid iteration.' },
   { title: 'The stack', text: 'AI tooling: Claude Code, Cursor, agentic multi-repo workflows | Frontend: React.js, Next.js, Redux, Material UI | Web3: Ethers.js, Web3.js, Wagmi, RainbowKit, smart contract integration | Backend: Node.js, Express.js, MongoDB, REST APIs, JWT | Languages: JavaScript, TypeScript, C++' },
 ]
@@ -123,29 +123,40 @@ const exit = (x1, y1, x2) => { const k = x2 < x1 ? -1 : 1; return `M${x1} ${y1}V
   const wires = agents.map(([x, y], i) => `<path class="talk" style="animation-delay:${-i * .3}s" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round" d="M598 206L${x + 24} ${y + 22}"/>`).join('')
   const crew = agents.map(([x, y, c, k], i) => `<g class="bob" style="animation-delay:${-i * .55}s">${guy(x, y, 46, c, { delay: i * 1.1, look: x < 600 ? .1 : -.1, fill: c === COBALT ? CREAM : INK })}<g transform="translate(${x + 29} ${y - 36})" fill="${CREAM}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${icon[k]}</g></g>`).join('')
   project(1, '1-joni', PINK, INK, 'left',
-    cable('M700 -30V24Q700 59 665 59H637Q602 59 602 94V150') + cable(exit(592, 240, 200), 1.3) + wires + guy(545, 160, 94, CREAM, { look: .02, delay: 2 }) + crew,
+    cable('M700 -30V24Q700 59 665 59H637Q602 59 602 94V150') + cable(exit(592, 240, 180), 1.3) + wires + guy(545, 160, 94, CREAM, { look: .02, delay: 2 }) + crew,
     `.talk{stroke-dasharray:1 13;animation:talk .9s linear infinite}@keyframes talk{to{stroke-dashoffset:-28}}.bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}`)
 }
+// two half-width blocks that share a row
+const half = (i, name, bg, fg, scene, css) => {
+  const b = chain[i], x = 36
+  let tx = x, tags = ''
+  for (const t of BLOCKS[i].tags) { const g = tag(t, tx, 140); tags += g.svg; tx += g.w + 15 }
+  const p = para(b.text, x, 205, i === 5 ? 332 : 296, 22, 28, fg)
+  const host = new URL(b.link).host, ly = p.end + 40, w = width(host, 'bold', 23)
+  const link = T(host, x, ly, 23, 'bold', fg) + `<path fill="none" stroke="${fg}" stroke-width="3" d="M${x} ${ly + 8}h${w}M${x + w + 12} ${ly - 1}l13 -13m-11 0h11v11"/>`
+  page(name, 400, 540, bg, scene + stamp(b, x, 46, fg) + T(b.title, x - 3, 116, 62, 'big', fg) + tags + p.svg + link, css)
+}
 { // tomi: a chat that pays
-  const bub = (x, y, w, s, c, tail, cls) => `<g class="${cls}" style="transform-origin:${tail}px ${y + 78}px"><path fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" d="M${x + 14} ${y}h${w - 28}q14 0 14 14v30q0 14 -14 14H${tail + 14}l-14 18l-8 -18H${x + 14}q-14 0 -14 -14v-30q0 -14 14 -14z"/>${T(s, x + w / 2, y + 37, 21, 'bold', INK, 'middle')}</g>`
-  const coin = `<g class="coin"><circle cx="285" cy="297" r="21" fill="${YELLOW}" stroke="${INK}" stroke-width="4"/><circle cx="285" cy="297" r="11" fill="none" stroke="${INK}" stroke-width="3"/></g>`
-  project(2, '2-tomi', TEAL, INK, 'right',
-    cable(exit(200, -30, 620)) + `<path d="M110 297H280" stroke="${INK}" stroke-width="16"/><path d="M110 297H280" stroke="${CREAM}" stroke-width="8"/>` + coin +
-    guy(42, 254, 82, YELLOW, { look: .12 }) + `<g class="nod">${guy(264, 254, 82, PINK, { look: -.12, delay: 1.7 })}</g>` +
-    bub(32, 64, 212, 'Lunch was on me', CREAM, 84, 'b1') + bub(196, 154, 176, 'Paid you back', CREAM, 306, 'b2'),
+  const bub = (x, y, w, s, tail, cls) => `<g class="${cls}" style="transform-origin:${tail}px ${y + 58}px"><path fill="${CREAM}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" d="M${x + 11} ${y}h${w - 22}q11 0 11 11v20q0 11 -11 11H${tail + 11}l-11 14l-7 -14H${x + 11}q-11 0 -11 -11v-20q0 -11 11 -11z"/>${T(s, x + w / 2, y + 27, 17, 'bold', INK, 'middle')}</g>`
+  const wire = d => `<path d="${d}" stroke="${INK}" stroke-width="16"/><path d="${d}" stroke="${CREAM}" stroke-width="8"/>`
+  const coin = `<g class="coin"><circle cx="235" cy="455" r="17" fill="${YELLOW}" stroke="${INK}" stroke-width="4"/><circle cx="235" cy="455" r="8" fill="none" stroke="${INK}" stroke-width="3"/></g>`
+  half(4, '2-tomi', TEAL, INK,
+    wire('M80 455H352') + cable('M360 -10V475Q360 510 395 510H410') + coin +
+    guy(36, 424, 62, YELLOW, { look: .12 }) + `<g class="nod">${guy(222, 424, 62, PINK, { look: -.12, delay: 1.7 })}</g>` +
+    bub(24, 346, 162, 'Lunch was on me', 72, 'b1') + bub(196, 346, 138, 'Paid you back', 254, 'b2'),
     `.b1{animation:b1 6s infinite}@keyframes b1{0%,8%,100%{transform:scale(1)}4%{transform:scale(1.06)}}
 .b2{animation:b2 6s infinite}@keyframes b2{0%,14%{transform:scale(0)}19%{transform:scale(1.06)}22%,96%{transform:scale(1)}100%{transform:scale(0)}}
-.coin{transform:translateX(-85px);animation:coin 6s infinite}@keyframes coin{0%,26%{transform:translateX(20px)}50%,100%{transform:translateX(-205px)}}
+.coin{transform:translateX(-70px);animation:coin 6s infinite}@keyframes coin{0%,26%{transform:translateX(15px)}50%,100%{transform:translateX(-168px)}}
 .nod{animation:nod 6s infinite}@keyframes nod{0%,20%,30%,100%{transform:translateY(0)}25%{transform:translateY(-10px)}}`)
 }
 { // DOP: amounts hidden, still verified
-  const rows = ['1,204.00', '86.50', '9,310.75', '420.00'].map((a, i) => {
-    const y = 126 + i * 46
-    return `<path fill="${mix(CREAM, INK, .22)}" d="M466 ${y - 11}h${[58, 44, 66, 50][i]}v11h${-[58, 44, 66, 50][i]}z"/>${T(a, 636, y, 19, 'mono', INK, 'end')}<path class="hide" style="animation-delay:${i * .22}s;transform-origin:542px 0" fill="${INK}" d="M542 ${y - 19}h97v26h-97z"/><g class="ok" style="animation-delay:${i * .22}s;transform-origin:662px ${y - 6}px"><circle cx="662" cy="${y - 6}" r="13" fill="${TEAL}"/><path fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M656 ${y - 6}l5 5l8 -9"/></g>`
+  const rows = ['1,204.00', '86.50', '420.00'].map((a, i) => {
+    const y = 383 + i * 37, bw = [48, 36, 54][i]
+    return `<path fill="${mix(CREAM, INK, .22)}" d="M52 ${y - 11}h${bw}v10h${-bw}z"/>${T(a, 204, y, 17, 'mono', INK, 'end')}<path class="hide" style="animation-delay:${i * .22}s;transform-origin:118px 0" fill="${INK}" d="M118 ${y - 18}h90v24h-90z"/><g class="ok" style="animation-delay:${i * .22}s;transform-origin:229px ${y - 6}px"><circle cx="229" cy="${y - 6}" r="12" fill="${TEAL}"/><path fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M223 ${y - 6}l5 5l8 -9"/></g>`
   }).join('')
-  project(3, '3-dop', INK, CREAM, 'left',
-    cable('M620 -30V84') + cable(exit(560, 280, 180), 1.3) + solid(442, 86, 242, 214, 14, CREAM) + rows +
-    `<g class="shuf">${solid(706, 236, 62, 62, 17, PINK)}<path fill="${INK}" d="M715 253h44v15h-44z"/></g>`,
+  half(5, '3-dop', INK, CREAM,
+    cable('M-10 510H305Q340 510 340 535V550', 1.3) + `<path d="M140 474V506" stroke="${CREAM}" stroke-width="13"/>` + solid(36, 352, 212, 126, 14, CREAM) + rows +
+    `<g class="shuf">${solid(290, 416, 62, 62, 17, PINK)}<path fill="${INK}" d="M299 433h44v15h-44z"/></g>`,
     `.hide{animation:hide 7s infinite}@keyframes hide{0%,10%{transform:scaleX(0)}18%,94%{transform:scaleX(1)}100%{transform:scaleX(0)}}
 .ok{animation:ok 7s infinite}@keyframes ok{0%,24%{transform:scale(0)}28%{transform:scale(1.25)}31%,94%{transform:scale(1)}100%{transform:scale(0)}}
 .shuf{animation:shuf 3.5s ease-in-out infinite}@keyframes shuf{50%{transform:translateX(5px)}}`)
@@ -155,7 +166,7 @@ const exit = (x1, y1, x2) => { const k = x2 < x1 ? -1 : 1; return `M${x1} ${y1}V
   const drops = [[34, 0], [54, .5], [76, .25], [286, .1], [306, .62], [326, .36], [372, .75]].map(([x, t]) => `<path class="rain" style="animation-delay:${-t}s" d="M${x} -30v22"/>`).join('') +
     [[122, .15], [148, .55], [212, .35], [238, .7]].map(([x, t]) => `<path class="rain2" style="animation-delay:${-t}s" d="M${x} -30v22"/>`).join('')
   const seg = [[-78, -39, YELLOW], [-39, 0, HOT], [0, 39, YELLOW], [39, 78, HOT]].map(([a, b, c]) => { const q = v => `${180 + v * (Math.abs(v) > 50 ? .9 : 1)} ${Math.abs(v) > 50 ? 112 : 128}`; return `<path fill="${c}" d="M180 104Q${q(a)} ${180 + a} 170Q${180 + (a + b) / 2} 153 ${180 + b} 170Q${q(b)} 180 104z"/>` }).join('')
-  project(4, '4-rain-trade', COBALT, CREAM, 'right',
+  project(2, '4-rain-trade', COBALT, CREAM, 'right',
     `<g stroke="#8FD8FF" stroke-width="5" stroke-linecap="round">${drops}</g>` + glass(18, 'YES', 'yes', 'g1') + glass(266, 'NO', 'no', 'g2') +
     cable('M180 -30V106') + cable(exit(180, 320, 740), 1.3) +
     guy(140, 256, 70, ORANGE, { look: -.02 }) + `<path d="M180 112V246" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><g stroke="${INK}" stroke-width="4" stroke-linejoin="round">${seg}</g>`,
@@ -167,8 +178,8 @@ const exit = (x1, y1, x2) => { const k = x2 < x1 ? -1 : 1; return `M${x1} ${y1}V
   const X = 606, gem = `<g stroke="${INK}" stroke-width="4" stroke-linejoin="round"><path fill="${TEAL}" d="M${X - 52} 212L${X - 30} 184H${X + 30}L${X + 52} 212L${X} 280z"/><path fill="${mix(TEAL, '#FFFFFF', .6)}" d="M${X - 52} 212L${X - 30} 184L${X - 18} 212zM${X - 18} 212L${X} 184L${X + 18} 212z"/><path fill="${mix(TEAL, INK, .28)}" d="M${X + 18} 212H${X + 52}L${X} 280z"/><path fill="none" d="M${X - 52} 212H${X + 52}M${X - 18} 212L${X} 280L${X + 18} 212L${X + 30} 184"/></g>`
   const flame = `<g class="flame"><path fill="${HOT}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" d="M${X - 20} 262Q${X - 26} 300 ${X} 330Q${X + 26} 300 ${X + 20} 262L${X} 284z"/><path fill="${YELLOW}" d="M${X - 8} 284Q${X - 9} 300 ${X} 312Q${X + 9} 300 ${X + 8} 284L${X} 291z"/></g>`
   const lights = [0, 1, 2].map(k => `<circle class="lamp l${k}" cx="${X - 34 + k * 28}" cy="321" r="7" fill="${HOT}" stroke="${INK}" stroke-width="3"/>`).join('')
-  project(5, '5-gems', ORANGE, INK, 'left',
-    cable('M740 -30V286Q740 321 705 321H660') + cable(exit(600, 330, 740), 1.3) +
+  project(3, '5-gems', ORANGE, INK, 'left',
+    cable('M740 -30V286Q740 321 705 321H660') + cable(exit(600, 330, 360), 1.3) +
     solid(528, 302, 144, 38, 24, CREAM) + lights + `<g class="fly">${flame}${gem}</g>` +
     `<g class="gasp">${guy(440, 282, 58, PINK, { look: .12 })}</g>`,
     `.fly{animation:fly 5s infinite}@keyframes fly{0%,30%{transform:translate(0,0)}32%,36%{transform:translate(-2px,0)}34%,38%{transform:translate(2px,-3px);animation-timing-function:cubic-bezier(.6,0,.9,.5)}56%{transform:translate(0,-420px);animation-timing-function:step-end}68%{transform:translate(0,-420px);animation-timing-function:cubic-bezier(.3,.6,.5,1)}82%,100%{transform:translate(0,0)}}

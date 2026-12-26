@@ -19,56 +19,56 @@
   },
   {
     "index": 2,
-    "title": "tomi",
-    "text": "Crypto payments inside a chat. I built the chat and wallet interface and integrated the wallet and payment flows behind it.",
-    "link": "https://tomi.com/",
-    "prev": "000003db357b2ddaa95ab206b984281a25051260e81c525d8915517346729b9b",
-    "nonce": 3858546,
-    "hash": "0000025eda57d1e96a951ebde0d8c4cb18eab42cee0b5844f9f5eb9e1d62d8a1"
-  },
-  {
-    "index": 3,
-    "title": "DOP",
-    "text": "Data Ownership Protocol: private, verifiable on-chain payments. I built the UI and integrated the protocol into it.",
-    "link": "https://dop.org/",
-    "prev": "0000025eda57d1e96a951ebde0d8c4cb18eab42cee0b5844f9f5eb9e1d62d8a1",
-    "nonce": 772934,
-    "hash": "0000011d36416a4304cd4dd738c1597a7df5de98a4a9b8a21250078f1ee76fb5"
-  },
-  {
-    "index": 4,
     "title": "Rain Trade",
     "text": "A permissionless prediction market on Arbitrum. I built the UI, live market data, trading flows and wallet integration, plus MERN backend work.",
     "link": "https://www.rain.trade/",
-    "prev": "0000011d36416a4304cd4dd738c1597a7df5de98a4a9b8a21250078f1ee76fb5",
-    "nonce": 1916443,
-    "hash": "0000058b97fcf85d85af29bbb76e1837d23e9c43d67099a2ee93fd78669f5b02"
+    "prev": "000003db357b2ddaa95ab206b984281a25051260e81c525d8915517346729b9b",
+    "nonce": 965124,
+    "hash": "00000e37b920c14e302b0dc21f3d26c89d45a631875ab6e4f4f69d08051fe39e"
   },
   {
-    "index": 5,
+    "index": 3,
     "title": "Gems",
     "text": "A crypto launchpad for early-stage token sales. I built the UI, connected wallets, contracts and staking, and worked on the MERN backend.",
     "link": "https://gems.vip/",
-    "prev": "0000058b97fcf85d85af29bbb76e1837d23e9c43d67099a2ee93fd78669f5b02",
-    "nonce": 4491673,
-    "hash": "0000030f3121c9d261b9661a1ef9e2189f52c7cd1e5491768e507e0363e42cfd"
+    "prev": "00000e37b920c14e302b0dc21f3d26c89d45a631875ab6e4f4f69d08051fe39e",
+    "nonce": 5064593,
+    "hash": "00000540cae8c9d05113193584630400201dd9bb470b0ebc727275f752c8532e"
+  },
+  {
+    "index": 4,
+    "title": "tomi",
+    "text": "Payments inside a chat. I built the chat and wallet UI and integrated payments.",
+    "link": "https://tomi.com/",
+    "prev": "00000540cae8c9d05113193584630400201dd9bb470b0ebc727275f752c8532e",
+    "nonce": 503994,
+    "hash": "000009651567eb0549c7e83dd7f8000ce4ff4db767252a2823ee535cc39aa706"
+  },
+  {
+    "index": 5,
+    "title": "DOP",
+    "text": "Private, verifiable on-chain payments. I built the UI and integrated the protocol into it.",
+    "link": "https://dop.org/",
+    "prev": "000009651567eb0549c7e83dd7f8000ce4ff4db767252a2823ee535cc39aa706",
+    "nonce": 380123,
+    "hash": "00000295e21798e2311eb694808144d7ffb201d0e7aec3f1695afd3e65131a3c"
   },
   {
     "index": 6,
     "title": "One dev, small-team pace",
     "text": "I run coding agents (Claude Code, Cursor) for cross-repo architecture, debugging and rapid iteration.",
     "link": null,
-    "prev": "0000030f3121c9d261b9661a1ef9e2189f52c7cd1e5491768e507e0363e42cfd",
-    "nonce": 1897382,
-    "hash": "00000a04812d335b54539cabef4cf74c516d36facef803042a47f6b9bb8be639"
+    "prev": "00000295e21798e2311eb694808144d7ffb201d0e7aec3f1695afd3e65131a3c",
+    "nonce": 302731,
+    "hash": "000000eede1afd5d6ad21508ee95be720489373e0ae043b547c3ba1c66e2728f"
   },
   {
     "index": 7,
     "title": "The stack",
     "text": "AI tooling: Claude Code, Cursor, agentic multi-repo workflows | Frontend: React.js, Next.js, Redux, Material UI | Web3: Ethers.js, Web3.js, Wagmi, RainbowKit, smart contract integration | Backend: Node.js, Express.js, MongoDB, REST APIs, JWT | Languages: JavaScript, TypeScript, C++",
     "link": null,
-    "prev": "00000a04812d335b54539cabef4cf74c516d36facef803042a47f6b9bb8be639",
-    "nonce": 822232,
-    "hash": "00000becaf821f6beb47bf3dac34da5327b70f2b9f53ecdbf782e63e7e6c1b1c"
+    "prev": "000000eede1afd5d6ad21508ee95be720489373e0ae043b547c3ba1c66e2728f",
+    "nonce": 206922,
+    "hash": "00000110bf2913a7b77c69e4b788917e507d9adbae67e4cde9b6971631045969"
   }
 ]
