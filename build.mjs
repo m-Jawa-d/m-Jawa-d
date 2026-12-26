@@ -1,11 +1,11 @@
-// Builds the poster in ../assets and seals the blocks in ../chain.json
+// Builds the poster in this folder and seals the blocks in ./chain.json
 // Change any text below, then: npm install && npm run build
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import opentype from 'opentype.js'
 
-const OUT = new URL('../', import.meta.url)
-mkdirSync(new URL('assets/', OUT), { recursive: true })
+const OUT = new URL('./', import.meta.url)
+mkdirSync(new URL('', OUT), { recursive: true })
 
 // ---------- content ----------
 const BLOCKS = [
@@ -70,7 +70,7 @@ const CSS = `.blink{animation:blink 4.6s infinite;transform-box:fill-box;transfo
 const page = (name, W, H, bg, body, css = '', shape = '') => {
   const back = shape || `<path fill="${bg}" d="M0 0h${W}v${H}h${-W}z"/>`
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><style>${css}${CSS}</style>${back}${body}</svg>`
-  writeFileSync(new URL(`assets/${name}.svg`, OUT), svg.replace(/(\d+\.\d{2})\d+/g, '$1'))
+  writeFileSync(new URL(`${name}.svg`, OUT), svg.replace(/(\d+\.\d{2})\d+/g, '$1'))
 }
 const stamp = (b, x, y, fill = INK) => T(`BLOCK ${b.index}`, x, y, 19, 'big', fill) + T(`${b.hash.slice(0, 14)}…`, x + width(`BLOCK ${b.index}`, 'big', 19) + 14, y - 1, 19, 'mono', fill)
 
