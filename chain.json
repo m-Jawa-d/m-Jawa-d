@@ -1,0 +1,74 @@
+[
+  {
+    "index": 0,
+    "title": "Jawad",
+    "text": "Web3 full-stack engineer. I build the UI, wire it to the smart contracts, and write the MERN backend when it needs one.",
+    "link": null,
+    "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+    "nonce": 1746149,
+    "hash": "000008ad8c970a77267c6a4d1dce5e9d7123d2a8d47dec93d484be976ae2613b"
+  },
+  {
+    "index": 1,
+    "title": "JONI",
+    "text": "A personal AI platform that runs a team of agents. I built the UI, wired in email, calling and a multi-chain wallet, and worked on the MERN backend.",
+    "link": "https://joni.ai/",
+    "prev": "000008ad8c970a77267c6a4d1dce5e9d7123d2a8d47dec93d484be976ae2613b",
+    "nonce": 1673425,
+    "hash": "000003db357b2ddaa95ab206b984281a25051260e81c525d8915517346729b9b"
+  },
+  {
+    "index": 2,
+    "title": "tomi",
+    "text": "Crypto payments inside a chat. I built the chat and wallet interface and integrated the wallet and payment flows behind it.",
+    "link": "https://tomi.com/",
+    "prev": "000003db357b2ddaa95ab206b984281a25051260e81c525d8915517346729b9b",
+    "nonce": 3858546,
+    "hash": "0000025eda57d1e96a951ebde0d8c4cb18eab42cee0b5844f9f5eb9e1d62d8a1"
+  },
+  {
+    "index": 3,
+    "title": "DOP",
+    "text": "Data Ownership Protocol: private, verifiable on-chain payments. I built the UI and integrated the protocol into it.",
+    "link": "https://dop.org/",
+    "prev": "0000025eda57d1e96a951ebde0d8c4cb18eab42cee0b5844f9f5eb9e1d62d8a1",
+    "nonce": 772934,
+    "hash": "0000011d36416a4304cd4dd738c1597a7df5de98a4a9b8a21250078f1ee76fb5"
+  },
+  {
+    "index": 4,
+    "title": "Rain Trade",
+    "text": "A permissionless prediction market on Arbitrum. I built the UI, live market data, trading flows and wallet integration, plus MERN backend work.",
+    "link": "https://www.rain.trade/",
+    "prev": "0000011d36416a4304cd4dd738c1597a7df5de98a4a9b8a21250078f1ee76fb5",
+    "nonce": 1916443,
+    "hash": "0000058b97fcf85d85af29bbb76e1837d23e9c43d67099a2ee93fd78669f5b02"
+  },
+  {
+    "index": 5,
+    "title": "Gems",
+    "text": "A crypto launchpad for early-stage token sales. I built the UI, connected wallets, contracts and staking, and worked on the MERN backend.",
+    "link": "https://gems.vip/",
+    "prev": "0000058b97fcf85d85af29bbb76e1837d23e9c43d67099a2ee93fd78669f5b02",
+    "nonce": 4491673,
+    "hash": "0000030f3121c9d261b9661a1ef9e2189f52c7cd1e5491768e507e0363e42cfd"
+  },
+  {
+    "index": 6,
+    "title": "One dev, small-team pace",
+    "text": "I run coding agents (Claude Code, Cursor) for cross-repo architecture, debugging and rapid iteration.",
+    "link": null,
+    "prev": "0000030f3121c9d261b9661a1ef9e2189f52c7cd1e5491768e507e0363e42cfd",
+    "nonce": 1897382,
+    "hash": "00000a04812d335b54539cabef4cf74c516d36facef803042a47f6b9bb8be639"
+  },
+  {
+    "index": 7,
+    "title": "The stack",
+    "text": "AI tooling: Claude Code, Cursor, agentic multi-repo workflows | Frontend: React.js, Next.js, Redux, Material UI | Web3: Ethers.js, Web3.js, Wagmi, RainbowKit, smart contract integration | Backend: Node.js, Express.js, MongoDB, REST APIs, JWT | Languages: JavaScript, TypeScript, C++",
+    "link": null,
+    "prev": "00000a04812d335b54539cabef4cf74c516d36facef803042a47f6b9bb8be639",
+    "nonce": 822232,
+    "hash": "00000becaf821f6beb47bf3dac34da5327b70f2b9f53ecdbf782e63e7e6c1b1c"
+  }
+]
